@@ -1,0 +1,275 @@
+{
+  "course": {
+    "id": "1",
+    "title": "Complete Web Development Bootcamp",
+    "description": "Master web development from basics to advanced topics. Build real-world projects and become a professional developer.",
+    "thumbnail": "/course-thumbnail.jpg",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Introduction to Web Development",
+        "description": "Get started with the fundamentals of web development",
+        "order": 1,
+        "lessons": [
+          {
+            "id": "lesson-1-1",
+            "title": "Welcome to the Course",
+            "description": "Course overview and what you'll learn",
+            "duration": "5:30",
+            "type": "video",
+            "isCompleted": true,
+            "order": 1
+          },
+          {
+            "id": "lesson-1-2",
+            "title": "Setting Up Your Development Environment",
+            "description": "Install necessary tools and software",
+            "duration": "12:45",
+            "type": "video",
+            "isCompleted": true,
+            "order": 2
+          },
+          {
+            "id": "lesson-1-3",
+            "title": "How the Web Works",
+            "description": "Understanding clients, servers, and HTTP",
+            "duration": "15:20",
+            "type": "video",
+            "isCompleted": false,
+            "order": 3
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "HTML Fundamentals",
+        "description": "Learn the building blocks of web pages",
+        "order": 2,
+        "lessons": [
+          {
+            "id": "lesson-2-1",
+            "title": "HTML Basics and Structure",
+            "description": "Understanding HTML tags and document structure",
+            "duration": "18:30",
+            "type": "video",
+            "isCompleted": false,
+            "order": 1
+          },
+          {
+            "id": "lesson-2-2",
+            "title": "Working with Text and Links",
+            "description": "Headings, paragraphs, and anchor tags",
+            "duration": "14:15",
+            "type": "video",
+            "isCompleted": false,
+            "order": 2
+          },
+          {
+            "id": "lesson-2-3",
+            "title": "Lists and Tables",
+            "description": "Creating organized data structures",
+            "duration": "16:40",
+            "type": "video",
+            "isCompleted": false,
+            "order": 3
+          },
+          {
+            "id": "lesson-2-4",
+            "title": "Forms and Input Elements",
+            "description": "Building interactive forms",
+            "duration": "22:10",
+            "type": "video",
+            "isCompleted": false,
+            "order": 4
+          },
+          {
+            "id": "lesson-2-5",
+            "title": "HTML Project: Portfolio Page",
+            "description": "Build your first HTML page",
+            "duration": "30:00",
+            "type": "assignment",
+            "isCompleted": false,
+            "order": 5
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "CSS Styling",
+        "description": "Make your websites beautiful with CSS",
+        "order": 3,
+        "lessons": [
+          {
+            "id": "lesson-3-1",
+            "title": "CSS Basics and Selectors",
+            "description": "Introduction to CSS syntax and selectors",
+            "duration": "17:25",
+            "type": "video",
+            "isCompleted": false,
+            "order": 1
+          },
+          {
+            "id": "lesson-3-2",
+            "title": "Colors, Backgrounds, and Typography",
+            "description": "Styling text and backgrounds",
+            "duration": "20:30",
+            "type": "video",
+            "isCompleted": false,
+            "order": 2
+          },
+          {
+            "id": "lesson-3-3",
+            "title": "The Box Model",
+            "description": "Understanding margins, padding, and borders",
+            "duration": "19:15",
+            "type": "video",
+            "isCompleted": false,
+            "order": 3
+          },
+          {
+            "id": "lesson-3-4",
+            "title": "Flexbox Layout",
+            "description": "Modern layout with Flexbox",
+            "duration": "25:40",
+            "type": "video",
+            "isCompleted": false,
+            "order": 4
+          },
+          {
+            "id": "lesson-3-5",
+            "title": "CSS Grid Layout",
+            "description": "Creating complex layouts with Grid",
+            "duration": "28:20",
+            "type": "video",
+            "isCompleted": false,
+            "order": 5
+          },
+          {
+            "id": "lesson-3-6",
+            "title": "Responsive Design",
+            "description": "Making websites work on all devices",
+            "duration": "23:50",
+            "type": "video",
+            "isCompleted": false,
+            "order": 6
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "JavaScript Programming",
+        "description": "Add interactivity to your websites",
+        "order": 4,
+        "lessons": [
+          {
+            "id": "lesson-4-1",
+            "title": "JavaScript Introduction",
+            "description": "Variables, data types, and operators",
+            "duration": "21:30",
+            "type": "video",
+            "isCompleted": false,
+            "order": 1
+          },
+          {
+            "id": "lesson-4-2",
+            "title": "Control Flow and Loops",
+            "description": "If statements, switch, and loops",
+            "duration": "24:15",
+            "type": "video",
+            "isCompleted": false,
+            "order": 2
+          },
+          {
+            "id": "lesson-4-3",
+            "title": "Functions and Scope",
+            "description": "Writing reusable code",
+            "duration": "26:40",
+            "type": "video",
+            "isCompleted": false,
+            "order": 3
+          },
+          {
+            "id": "lesson-4-4",
+            "title": "Working with Arrays",
+            "description": "Array methods and iteration",
+            "duration": "22:55",
+            "type": "video",
+            "isCompleted": false,
+            "order": 4
+          },
+          {
+            "id": "lesson-4-5",
+            "title": "Objects and DOM Manipulation",
+            "description": "Interacting with HTML elements",
+            "duration": "29:30",
+            "type": "video",
+            "isCompleted": false,
+            "order": 5
+          },
+          {
+            "id": "lesson-4-6",
+            "title": "Events and Event Listeners",
+            "description": "Handling user interactions",
+            "duration": "20:45",
+            "type": "video",
+            "isCompleted": false,
+            "order": 6
+          },
+          {
+            "id": "lesson-4-7",
+            "title": "JavaScript Project: Interactive Game",
+            "description": "Build a browser-based game",
+            "duration": "45:00",
+            "type": "assignment",
+            "isCompleted": false,
+            "order": 7
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Advanced Topics",
+        "description": "Modern web development techniques",
+        "order": 5,
+        "lessons": [
+          {
+            "id": "lesson-5-1",
+            "title": "ES6+ Features",
+            "description": "Modern JavaScript syntax",
+            "duration": "27:20",
+            "type": "video",
+            "isCompleted": false,
+            "order": 1
+          },
+          {
+            "id": "lesson-5-2",
+            "title": "Asynchronous JavaScript",
+            "description": "Promises, async/await, and APIs",
+            "duration": "32:15",
+            "type": "video",
+            "isCompleted": false,
+            "order": 2
+          },
+          {
+            "id": "lesson-5-3",
+            "title": "Introduction to React",
+            "description": "Building UIs with React",
+            "duration": "35:40",
+            "type": "video",
+            "isCompleted": false,
+            "order": 3
+          },
+          {
+            "id": "lesson-5-4",
+            "title": "Final Project: Full Stack Application",
+            "description": "Build a complete web application",
+            "duration": "120:00",
+            "type": "assignment",
+            "isCompleted": false,
+            "order": 4
+          }
+        ]
+      }
+    ]
+  }
+}
