@@ -20,16 +20,90 @@ enum UserRole {
   ADMIN
 }
 
+// Enum for lesson types
+enum LessonType {
+  VIDEO
+  ASSIGNMENT
+  READING
+  QUIZ
+}
+
 // User model for e-learning app authentication
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  password  String
-  name      String
-  role      UserRole @default(STUDENT)
-  isActive  Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String           @id @default(cuid())
+  email          String           @unique
+  password       String
+  name           String
+  role           UserRole         @default(STUDENT)
+  isActive       Boolean          @default(true)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  lessonProgress LessonProgress[]
 
   @@index([email])
+}
+
+// Course model
+model Course {
+  id          String    @id @default(cuid())
+  title       String
+  description String    @db.Text
+  thumbnail   String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  sections    Section[]
+
+  @@index([title])
+}
+
+// Section model (belongs to Course)
+model Section {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @db.Text
+  order       Int
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  lessons     Lesson[]
+
+  @@index([courseId])
+  @@index([order])
+}
+
+// Lesson model (belongs to Section)
+model Lesson {
+  id             String           @id @default(cuid())
+  title          String
+  description    String           @db.Text
+  duration       String
+  type           LessonType
+  videoUrl       String?
+  order          Int
+  sectionId      String
+  section        Section          @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  lessonProgress LessonProgress[]
+
+  @@index([sectionId])
+  @@index([order])
+}
+
+// LessonProgress model (tracks user progress on lessons)
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  isCompleted Boolean  @default(false)
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+  @@index([lessonId])
 }
