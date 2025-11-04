@@ -8,7 +8,7 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 
 export const loginAction = actionClient
-  .schema(loginSchema)
+  .inputSchema(loginSchema)
   .action(async ({ parsedInput: { email, password } }) => {
     try {
       // Find user by email
