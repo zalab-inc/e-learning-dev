@@ -6,7 +6,9 @@
       "Bash(pnpm add:*)",
       "Bash(CLAUDE.md)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(npx prisma init)",
+      "Bash(npx prisma generate:*)"
     ],
     "deny": [],
     "ask": []
