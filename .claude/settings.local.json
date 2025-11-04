@@ -9,7 +9,12 @@
       "Bash(git commit:*)",
       "Bash(npx prisma init)",
       "Bash(npx prisma generate:*)",
-      "Bash(node -e:*)"
+      "Bash(node -e:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm prisma generate:*)",
+      "Bash(pnpm prisma db push:*)",
+      "Bash(pnpm prisma:seed:*)",
+      "SlashCommand(/git-commit-grouped)"
     ],
     "deny": [],
     "ask": []
