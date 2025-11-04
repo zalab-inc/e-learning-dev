@@ -37,7 +37,7 @@ export function RegisterForm({
       console.log("CLIENT: onSuccess called with data:", data)
       if (data?.success) {
         setFeedback({ type: "success", message: data.message || "Registration successful" })
-        setTimeout(() => router.push("/"), 1500)
+        setTimeout(() => router.push("/dashboard"), 1500)
       } else if (data?.error) {
         setFeedback({ type: "error", message: data.error })
       }

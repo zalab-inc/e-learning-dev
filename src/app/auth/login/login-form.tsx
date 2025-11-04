@@ -35,7 +35,7 @@ export function LoginForm({
     onSuccess: ({ data }) => {
       if (data?.success) {
         setFeedback({ type: "success", message: data.message || "Login successful" })
-        setTimeout(() => router.push("/"), 1500)
+        setTimeout(() => router.push("/dashboard"), 1500)
       } else if (data?.error) {
         setFeedback({ type: "error", message: data.error })
       }
