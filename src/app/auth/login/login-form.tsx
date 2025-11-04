@@ -1,9 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useAction } from "next-safe-action/hooks"
 import { useRouter } from "next/navigation"
-import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -19,8 +18,9 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupButton } from "@/components/ui/input-group"
-import { Mail, Lock, Eye, EyeOff } from "lucide-react"
+import { Mail, Lock, Eye, EyeOff, X, AlertCircle, CheckCircle2 } from "lucide-react"
 import { loginAction } from "./login-actions"
 
 export function LoginForm({
@@ -28,19 +28,20 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"div">) {
   const [showPassword, setShowPassword] = useState(false)
+  const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null)
   const router = useRouter()
 
   const { execute, status, result } = useAction(loginAction, {
     onSuccess: ({ data }) => {
       if (data?.success) {
-        toast.success(data.message || "Login successful")
-        router.push("/")
+        setFeedback({ type: "success", message: data.message || "Login successful" })
+        setTimeout(() => router.push("/"), 1500)
       } else if (data?.error) {
-        toast.error(data.error)
+        setFeedback({ type: "error", message: data.error })
       }
     },
     onError: ({ error }) => {
-      toast.error(error.serverError || "An error occurred during login")
+      setFeedback({ type: "error", message: error.serverError || "An error occurred during login" })
     },
   })
 
@@ -51,6 +52,12 @@ export function LoginForm({
     const password = formData.get("password") as string
 
     execute({ email, password })
+  }
+
+  const handleFormChange = () => {
+    if (feedback) {
+      setFeedback(null)
+    }
   }
 
   const isExecuting = status === "executing"
@@ -65,7 +72,7 @@ export function LoginForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} onChange={handleFormChange}>
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -130,6 +137,29 @@ export function LoginForm({
                   </p>
                 )}
               </Field>
+
+              {feedback && (
+                <Alert variant={feedback.type === "error" ? "destructive" : "default"}>
+                  {feedback.type === "error" ? (
+                    <AlertCircle className="h-4 w-4" />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4" />
+                  )}
+                  <AlertDescription>
+                    {feedback.message}
+                  </AlertDescription>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute right-2 top-2 h-5 w-5 hover:bg-transparent cursor-pointer"
+                    onClick={() => setFeedback(null)}
+                    type="button"
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </Alert>
+              )}
+
               <Field>
                 <Button
                   type="submit"
