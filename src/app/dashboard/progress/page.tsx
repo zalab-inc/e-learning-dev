@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { Button } from "@/components/ui/button"
-import { CheckCircle2, Clock, BookOpen, TrendingUp, PlayCircle, FileText, Award } from "lucide-react"
+import { CheckCircle2, Clock, BookOpen, TrendingUp, PlayCircle, FileText, Award, Sparkles, Target, Zap } from "lucide-react"
 import prisma from "@/lib/prisma"
 import { getSession } from "@/lib/session"
 import { redirect } from "next/navigation"
@@ -98,183 +98,265 @@ export default async function ProgressPage() {
 
   return (
     <DashboardContent>
-      <div className="space-y-6">
-        {/* Page Header */}
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">My Progress</h1>
-          <p className="text-muted-foreground mt-1">
-            Track your learning journey and achievements
-          </p>
+      <div className="space-y-8">
+        {/* Page Header with gradient accent */}
+        <div className="relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-2xl blur-3xl -z-10"></div>
+          <div className="space-y-2">
+            <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
+              My Progress
+            </h1>
+            <p className="text-muted-foreground text-lg">
+              Track your learning journey and achievements
+            </p>
+          </div>
         </div>
 
-        {/* Overall Statistics */}
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Lessons</CardTitle>
-              <BookOpen className="h-4 w-4 text-muted-foreground" />
+        {/* Overall Statistics with modern cards */}
+        <div className="grid gap-6 md:grid-cols-3">
+          {/* Total Lessons Card */}
+          <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                Total Lessons
+              </CardTitle>
+              <div className="h-10 w-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                <BookOpen className="h-5 w-5 text-blue-500" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{totalLessons}</div>
-              <p className="text-xs text-muted-foreground">
+              <div className="text-3xl font-bold">{totalLessons}</div>
+              <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
+                <Sparkles className="h-3 w-3" />
                 Across {course.sections.length} sections
               </p>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Completed</CardTitle>
-              <CheckCircle2 className="h-4 w-4 text-primary" />
+          {/* Completed Card */}
+          <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group">
+            <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                Completed
+              </CardTitle>
+              <div className="h-10 w-10 rounded-full bg-green-500/10 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-green-500" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{completedLessons}</div>
-              <p className="text-xs text-muted-foreground">
+              <div className="text-3xl font-bold">{completedLessons}</div>
+              <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
+                <Target className="h-3 w-3" />
                 {totalLessons - completedLessons} remaining
               </p>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Progress</CardTitle>
-              <TrendingUp className="h-4 w-4 text-muted-foreground" />
+          {/* Progress Card */}
+          <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                Overall Progress
+              </CardTitle>
+              <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <TrendingUp className="h-5 w-5 text-primary" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{progressPercentage}%</div>
-              <Progress value={progressPercentage} className="mt-2" />
+              <div className="text-3xl font-bold">{progressPercentage}%</div>
+              <Progress
+                value={progressPercentage}
+                className="mt-3 h-2"
+              />
             </CardContent>
           </Card>
         </div>
 
-        {/* Continue Learning */}
+        {/* Continue Learning - Enhanced CTA */}
         {nextLesson && (
-          <Card>
+          <Card className="relative overflow-hidden border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-background to-background">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
             <CardHeader>
-              <CardTitle>Continue Learning</CardTitle>
-              <CardDescription>Pick up where you left off</CardDescription>
+              <div className="flex items-center gap-2">
+                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Zap className="h-4 w-4 text-primary" />
+                </div>
+                <div>
+                  <CardTitle className="text-xl">Continue Learning</CardTitle>
+                  <CardDescription className="text-base">Pick up where you left off</CardDescription>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
               <Link
                 href={`/dashboard/course/lesson/${nextLesson.id}`}
-                className={cn(
-                  "flex items-start gap-3 p-4 rounded-lg border transition-colors cursor-pointer hover:bg-muted/50"
-                )}
+                className="block group"
               >
-                <div className="flex-shrink-0 mt-0.5">
-                  {nextLesson.type === "VIDEO" ? (
-                    <PlayCircle className="size-5 text-primary" />
-                  ) : (
-                    <FileText className="size-5 text-primary" />
-                  )}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h4 className="font-medium">{nextLesson.title}</h4>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {nextLesson.section.title}
-                      </p>
+                <div className="flex items-start gap-4 p-5 rounded-xl border-2 border-primary/20 bg-card transition-all hover:border-primary hover:shadow-lg hover:shadow-primary/10">
+                  <div className="flex-shrink-0 mt-1">
+                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                      {nextLesson.type === "VIDEO" ? (
+                        <PlayCircle className="h-6 w-6 text-primary" />
+                      ) : (
+                        <FileText className="h-6 w-6 text-primary" />
+                      )}
                     </div>
-                    <Badge variant="secondary">
-                      <Clock className="size-3 mr-1" />
-                      {nextLesson.duration}
-                    </Badge>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    {nextLesson.description}
-                  </p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-lg group-hover:text-primary transition-colors">
+                          {nextLesson.title}
+                        </h4>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          {nextLesson.section.title}
+                        </p>
+                      </div>
+                      <Badge variant="secondary" className="flex-shrink-0">
+                        <Clock className="h-3 w-3 mr-1" />
+                        {nextLesson.duration}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-3 line-clamp-2">
+                      {nextLesson.description}
+                    </p>
+                    <Button className="mt-4 gap-2" size="sm">
+                      <PlayCircle className="h-4 w-4" />
+                      Start Lesson
+                    </Button>
+                  </div>
                 </div>
               </Link>
             </CardContent>
           </Card>
         )}
 
-        {/* Section Progress */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Progress by Section</CardTitle>
-            <CardDescription>Your completion status for each section</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {sectionProgress.map(({ section, completed, total, percentage }) => (
-              <div key={section.id} className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <h4 className="font-medium">{section.title}</h4>
-                    <p className="text-sm text-muted-foreground">
-                      {completed} of {total} lessons completed
-                    </p>
-                  </div>
-                  <Badge variant={percentage === 100 ? "default" : "secondary"}>
-                    {percentage}%
-                  </Badge>
-                </div>
-                <Progress value={percentage} />
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-
-        {/* Recently Completed */}
-        {recentlyCompleted.length > 0 && (
-          <Card>
-            <CardHeader>
-              <CardTitle>Recently Completed</CardTitle>
-              <CardDescription>Your latest achievements</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {recentlyCompleted.map((progress) => (
-                  <Link
-                    key={progress.id}
-                    href={`/dashboard/course/lesson/${progress.lesson.id}`}
-                    className="flex items-start gap-3 p-3 rounded-lg border transition-colors cursor-pointer hover:bg-muted/50"
-                  >
-                    <CheckCircle2 className="size-5 text-primary flex-shrink-0 mt-0.5" />
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-medium text-sm">{progress.lesson.title}</h4>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {progress.lesson.section.title}
-                      </p>
-                      {progress.completedAt && (
-                        <p className="text-xs text-muted-foreground mt-1">
-                          Completed {new Date(progress.completedAt).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })}
-                        </p>
-                      )}
-                    </div>
-                    <Badge variant="outline" className="flex-shrink-0">
-                      <Clock className="size-3 mr-1" />
-                      {progress.lesson.duration}
-                    </Badge>
-                  </Link>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Completion Message */}
-        {progressPercentage === 100 && (
-          <Card className="border-primary bg-primary/5">
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Section Progress */}
+          <Card className="border-2">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <CheckCircle2 className="size-6 text-primary" />
-                Course Completed!
+                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <BookOpen className="h-4 w-4 text-primary" />
+                </div>
+                Progress by Section
               </CardTitle>
-              <CardDescription>
-                Congratulations! You've completed all lessons in this course.
-              </CardDescription>
+              <CardDescription>Your completion status for each section</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-5">
+              {sectionProgress.map(({ section, completed, total, percentage }) => (
+                <div key={section.id} className="space-y-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-semibold">{section.title}</h4>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {completed} of {total} lessons completed
+                      </p>
+                    </div>
+                    <Badge
+                      variant={percentage === 100 ? "default" : "secondary"}
+                      className={cn(
+                        "flex-shrink-0",
+                        percentage === 100 && "bg-green-500 hover:bg-green-600"
+                      )}
+                    >
+                      {percentage === 100 && <CheckCircle2 className="h-3 w-3 mr-1" />}
+                      {percentage}%
+                    </Badge>
+                  </div>
+                  <Progress
+                    value={percentage}
+                    className={cn(
+                      "h-2",
+                      percentage === 100 && "[&>div]:bg-green-500"
+                    )}
+                  />
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          {/* Recently Completed */}
+          {recentlyCompleted.length > 0 && (
+            <Card className="border-2">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <div className="h-8 w-8 rounded-lg bg-green-500/10 flex items-center justify-center">
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                  </div>
+                  Recently Completed
+                </CardTitle>
+                <CardDescription>Your latest achievements</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {recentlyCompleted.map((progress) => (
+                    <Link
+                      key={progress.id}
+                      href={`/dashboard/course/lesson/${progress.lesson.id}`}
+                      className="flex items-start gap-3 p-4 rounded-lg border-2 transition-all hover:border-primary/50 hover:shadow-md group bg-card"
+                    >
+                      <div className="h-10 w-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                        <CheckCircle2 className="h-5 w-5 text-green-500" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-medium group-hover:text-primary transition-colors">
+                          {progress.lesson.title}
+                        </h4>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          {progress.lesson.section.title}
+                        </p>
+                        {progress.completedAt && (
+                          <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                            <Clock className="h-3 w-3" />
+                            {new Date(progress.completedAt).toLocaleDateString("en-US", {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })}
+                          </p>
+                        )}
+                      </div>
+                      <Badge variant="outline" className="flex-shrink-0 self-start">
+                        {progress.lesson.duration}
+                      </Badge>
+                    </Link>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+
+        {/* Completion Message - Celebration Card */}
+        {progressPercentage === 100 && (
+          <Card className="relative overflow-hidden border-2 border-primary bg-gradient-to-br from-primary/10 via-primary/5 to-background">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-green-500/10 rounded-full blur-3xl -z-10"></div>
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+                  <Award className="h-6 w-6 text-green-500" />
+                </div>
+                <div>
+                  <CardTitle className="text-2xl flex items-center gap-2">
+                    <Sparkles className="h-6 w-6 text-primary" />
+                    Course Completed!
+                  </CardTitle>
+                  <CardDescription className="text-base mt-1">
+                    Congratulations! You've completed all lessons in this course.
+                  </CardDescription>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
               <Link href="/dashboard/certificate">
-                <Button className="gap-2">
-                  <Award className="h-4 w-4" />
-                  View Certificate
+                <Button size="lg" className="gap-2 shadow-lg">
+                  <Award className="h-5 w-5" />
+                  View Your Certificate
                 </Button>
               </Link>
             </CardContent>
