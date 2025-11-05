@@ -27,18 +27,29 @@ pnpm prisma:seed      # Seed database with initial data
 
 **Important**: After modifying `prisma/schema.prisma`, always run `prisma:generate` to update the Prisma Client types.
 
+**Test Credentials**: After running `pnpm prisma:seed`, use these credentials to login:
+- Student 1: `student@example.com` / `password123`
+- Student 2: `jane@example.com` / `password123`
+- Instructor: `instructor@example.com` / `password123`
+
 ## Architecture
 
 ### Database Schema (Prisma + MySQL)
 
 The application uses a hierarchical course structure:
 - **User** → LessonProgress (many-to-many through join table)
+- **User** → Certificate (one-to-many)
 - **Course** → Section → Lesson → LessonProgress
+- **Course** → Certificate (one-to-many)
 
 **User Model Fields**:
 - Authentication: email, password (bcrypt hashed), isActive
 - Password Reset: resetToken (unique), resetTokenExpiry (1-hour TTL)
 - Profile: name, role, createdAt, updatedAt
+
+**Certificate Model**: Tracks course completion certificates
+- Unique constraint: one certificate per user per course
+- Fields: certificateNumber (unique), issuedAt, completedAt
 
 Key enums:
 - `UserRole`: STUDENT, INSTRUCTOR, ADMIN
@@ -59,6 +70,8 @@ See [prisma/schema.prisma](prisma/schema.prisma) for the complete schema definit
 **Middleware**: [src/middleware.ts](src/middleware.ts) handles:
 - Route protection (redirects unauthenticated users from `/dashboard/*` to `/auth/login`)
 - Auth route guards (redirects authenticated users from `/auth/*` to `/dashboard`)
+- Adds `x-pathname` header for conditional rendering
+- Runs on all routes except API routes, static files, and file extensions (see matcher config)
 
 ### Server Actions Pattern
 
@@ -118,6 +131,13 @@ src/app/
 - Public: `/` (landing page)
 - Auth: `/auth/login`, `/auth/register`, `/auth/forgot-password`, `/auth/reset-password?token=xxx`
 - Protected: `/dashboard/*` (requires session)
+  - `/dashboard` - Dashboard home
+  - `/dashboard/certificate` - View course completion certificate
+  - `/dashboard/progress` - User progress tracking
+  - `/dashboard/course` - Course overview
+  - `/dashboard/course/lesson/[lessonId]` - Individual lesson page
+  - `/dashboard/edit-profile` - Profile editing
+  - `/dashboard/change-password` - Password change
 
 ### Component Patterns
 
@@ -190,6 +210,16 @@ useEffect(() => {
 ```
 
 **Benefits**: Prevents SSR hydration mismatches, persists user preferences across sessions.
+
+### Course Data Management
+
+**Static Course Data**: Course structure is defined in [src/app/dashboard/course/data.json](src/app/dashboard/course/data.json)
+- Used by the seed script to populate the database
+- Contains 5 sections with 23 lessons total (Complete Web Development Bootcamp)
+- Video lessons link to embedded YouTube tutorials
+- Seeding maps JSON lesson IDs to actual YouTube video URLs
+
+**Note**: The course data is static during seeding. For dynamic course management features, you would need to build admin UI for CRUD operations on courses, sections, and lessons.
 
 ### Prisma Client Singleton
 
