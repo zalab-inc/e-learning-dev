@@ -115,61 +115,64 @@ export default async function ProgressPage() {
         {/* Overall Statistics with modern cards */}
         <div className="grid gap-6 md:grid-cols-3">
           {/* Total Lessons Card */}
-          <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
+          <Card className="relative overflow-hidden border-2 hover:border-blue-500/50 transition-all duration-300 group hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl -z-10 group-hover:bg-blue-500/10 transition-colors"></div>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                 Total Lessons
               </CardTitle>
-              <div className="h-10 w-10 rounded-full bg-blue-500/10 flex items-center justify-center">
-                <BookOpen className="h-5 w-5 text-blue-500" />
+              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/20 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shadow-blue-500/20">
+                <BookOpen className="h-6 w-6 text-blue-600 dark:text-blue-400" />
               </div>
             </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{totalLessons}</div>
-              <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
-                <Sparkles className="h-3 w-3" />
+            <CardContent className="relative z-10">
+              <div className="text-4xl font-bold bg-gradient-to-br from-blue-600 to-blue-800 dark:from-blue-400 dark:to-blue-600 bg-clip-text text-transparent">{totalLessons}</div>
+              <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-blue-500" />
                 Across {course.sections.length} sections
               </p>
             </CardContent>
           </Card>
 
           {/* Completed Card */}
-          <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group">
-            <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
+          <Card className="relative overflow-hidden border-2 hover:border-emerald-500/50 transition-all duration-300 group hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1">
+            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl -z-10 group-hover:bg-emerald-500/10 transition-colors"></div>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                 Completed
               </CardTitle>
-              <div className="h-10 w-10 rounded-full bg-green-500/10 flex items-center justify-center">
-                <CheckCircle2 className="h-5 w-5 text-green-500" />
+              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shadow-emerald-500/20">
+                <CheckCircle2 className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
               </div>
             </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{completedLessons}</div>
-              <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
-                <Target className="h-3 w-3" />
+            <CardContent className="relative z-10">
+              <div className="text-4xl font-bold bg-gradient-to-br from-emerald-600 to-emerald-800 dark:from-emerald-400 dark:to-emerald-600 bg-clip-text text-transparent">{completedLessons}</div>
+              <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1.5">
+                <Target className="h-3.5 w-3.5 text-emerald-500" />
                 {totalLessons - completedLessons} remaining
               </p>
             </CardContent>
           </Card>
 
           {/* Progress Card */}
-          <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
+          <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -z-10 group-hover:bg-primary/10 transition-colors"></div>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors">
                 Overall Progress
               </CardTitle>
-              <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <TrendingUp className="h-5 w-5 text-primary" />
+              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shadow-primary/20">
+                <TrendingUp className="h-6 w-6 text-primary" />
               </div>
             </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{progressPercentage}%</div>
+            <CardContent className="relative z-10">
+              <div className="text-4xl font-bold bg-gradient-to-br from-primary to-primary/70 bg-clip-text text-transparent">{progressPercentage}%</div>
               <Progress
                 value={progressPercentage}
-                className="mt-3 h-2"
+                className="mt-3 h-2.5 shadow-sm"
               />
             </CardContent>
           </Card>
