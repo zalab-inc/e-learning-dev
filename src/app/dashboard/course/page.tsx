@@ -106,7 +106,11 @@ export default async function CoursePage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion
+              type="multiple"
+              defaultValue={course.sections.map(s => s.id)}
+              className="w-full"
+            >
               {course.sections.map((section) => {
                 const sectionCompletedLessons = section.lessons.filter(
                   (lesson) => progressMap.get(lesson.id) === true

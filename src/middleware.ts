@@ -29,7 +29,15 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/dashboard", req.url))
   }
 
-  return NextResponse.next()
+  // Add pathname to request headers for conditional rendering in layouts
+  const requestHeaders = new Headers(req.headers)
+  requestHeaders.set("x-pathname", path)
+
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  })
 }
 
 // Routes middleware should run on
