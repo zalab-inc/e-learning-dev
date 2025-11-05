@@ -14,7 +14,12 @@
       "Bash(pnpm prisma generate:*)",
       "Bash(pnpm prisma db push:*)",
       "Bash(pnpm prisma:seed:*)",
-      "SlashCommand(/git-commit-grouped)"
+      "SlashCommand(/git-commit-grouped)",
+      "Bash(test:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm prisma:generate:*)",
+      "Bash(pnpm prisma:push:*)",
+      "Bash(git log:*)"
     ],
     "deny": [],
     "ask": []
