@@ -1,303 +1,224 @@
-# E-Learning App - Architecture Guide
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Overview
 
-This is a modern e-learning web application built with **Next.js 16** (App Router), **React 19**, and **TypeScript**. The project uses a comprehensive component library powered by **Shadcn/UI** with **Radix UI** primitives and **Tailwind CSS v4** for styling.
+E-learning web application built with **Next.js 16** (App Router), **React 19**, **TypeScript**, and **Prisma ORM**. The project uses **Shadcn/UI** component library with **Tailwind CSS v4** and follows a server-action-based architecture for data mutations.
 
----
-
-## Available Scripts
-
-All scripts are defined in `package.json`:
+## Core Commands
 
 ### Development
 ```bash
-npm run dev
-# or
-pnpm dev
+pnpm dev              # Start dev server on http://localhost:3000
+pnpm build            # Production build
+pnpm start            # Run production build
+pnpm lint             # ESLint code quality check
 ```
-Starts the Next.js development server on `http://localhost:3000` with hot module reloading.
 
-### Production Build
+### Database (Prisma)
 ```bash
-npm run build
-# or
-pnpm build
+pnpm prisma:generate  # Generate Prisma Client after schema changes
+pnpm prisma:push      # Push schema to database (dev)
+pnpm prisma:studio    # Open Prisma Studio GUI
+pnpm prisma:migrate   # Create and run migrations
+pnpm prisma:seed      # Seed database with initial data
 ```
-Builds the application for production, compiling TypeScript and optimizing assets.
 
-### Production Server
+**Important**: After modifying `prisma/schema.prisma`, always run `prisma:generate` to update the Prisma Client types.
+
+## Architecture
+
+### Database Schema (Prisma + MySQL)
+
+The application uses a hierarchical course structure:
+- **User** → LessonProgress (many-to-many through join table)
+- **Course** → Section → Lesson → LessonProgress
+
+Key enums:
+- `UserRole`: STUDENT, INSTRUCTOR, ADMIN
+- `LessonType`: VIDEO, ASSIGNMENT, READING, QUIZ
+
+See [prisma/schema.prisma](prisma/schema.prisma) for the complete schema definition.
+
+### Authentication & Session Management
+
+- **Session**: iron-session with encrypted cookies (`elearning_session`)
+- **Password Hashing**: bcryptjs
+- **Session Data**: userId, email, name, role, isLoggedIn
+- **Session Helper**: `getSession()` from [src/lib/session.ts](src/lib/session.ts)
+
+**Middleware**: [src/middleware.ts](src/middleware.ts) handles:
+- Route protection (redirects unauthenticated users from `/dashboard/*` to `/auth/login`)
+- Auth route guards (redirects authenticated users from `/auth/*` to `/dashboard`)
+
+### Server Actions Pattern
+
+All data mutations use the **next-safe-action** library with a consistent pattern:
+
+1. **Schema file** (`*-schemas.ts`): Zod validation schemas
+2. **Action file** (`*-actions.ts`): Server actions using `actionClient`
+3. **Form/Page file**: UI that consumes the action
+
+**Example pattern**:
+```typescript
+// login-schemas.ts
+export const loginSchema = z.object({ ... })
+
+// login-actions.ts
+"use server"
+export const loginAction = actionClient
+  .inputSchema(loginSchema)
+  .action(async ({ parsedInput }) => { ... })
+
+// login-form.tsx (client component)
+const { executeAsync } = useAction(loginAction)
+```
+
+**Safe Action Client**: Configured in [src/lib/safe-action.ts](src/lib/safe-action.ts) with `defaultValidationErrorsShape: "flattened"`.
+
+### Application Structure
+
+```
+src/app/
+├── auth/
+│   ├── login/           # Login page with login-schemas, login-actions, login-form
+│   └── register/        # Registration with same pattern
+├── dashboard/
+│   ├── layout.tsx       # Protected layout with sidebar/header
+│   ├── page.tsx         # Dashboard home
+│   ├── header.tsx       # Top navigation bar
+│   ├── sidebar.tsx      # Main sidebar navigation
+│   ├── collapsible-sidebar.tsx  # Mobile-friendly sidebar
+│   ├── edit-profile/    # Profile editing feature
+│   ├── change-password/ # Password change feature
+│   ├── progress/        # User progress tracking
+│   └── course/
+│       ├── page.tsx     # Course overview
+│       └── lesson/
+│           ├── layout.tsx           # Lesson layout with sidebar
+│           ├── lesson-sidebar.tsx   # Lesson navigation
+│           └── [lessonId]/          # Dynamic lesson page
+│               ├── page.tsx
+│               ├── lesson-actions.ts
+│               └── lesson-progress-toggle.tsx
+```
+
+**Route Structure**:
+- Public: `/` (landing page)
+- Auth: `/auth/login`, `/auth/register`
+- Protected: `/dashboard/*` (requires session)
+
+### Component Patterns
+
+**UI Components**: 50+ Shadcn/UI components in [src/components/ui/](src/components/ui/)
+- Built on Radix UI primitives
+- Styled with Tailwind CSS v4
+- Type-safe variants using class-variance-authority (CVA)
+- Use `cn()` utility from [src/lib/utils.ts](src/lib/utils.ts) for className merging
+
+**Data Slot Pattern**: Components use `data-slot="name"` attributes for styling hooks.
+
+**Custom Components**:
+- [src/components/youtube-player.tsx](src/components/youtube-player.tsx) - YouTube video embed
+- [src/components/theme-provider.tsx](src/components/theme-provider.tsx) - Dark mode support
+- [src/components/theme-toggle.tsx](src/components/theme-toggle.tsx) - Theme switcher
+
+### Form Handling
+
+All forms use:
+- **react-hook-form** for form state management
+- **Zod** schemas for validation (defined in `*-schemas.ts` files)
+- **@hookform/resolvers** for schema integration
+- **next-safe-action** via `useAction` hook for server action execution
+
+**Example form pattern**:
+```typescript
+const form = useForm<z.infer<typeof schema>>({
+  resolver: zodResolver(schema),
+  defaultValues: { ... }
+})
+
+const { executeAsync } = useAction(actionName)
+
+const onSubmit = async (values) => {
+  const result = await executeAsync(values)
+  // Handle result
+}
+```
+
+### Styling System
+
+- **Tailwind CSS v4**: Uses new `@import` syntax, native CSS nesting
+- **Theme**: OKLch color space for perceptually uniform colors
+- **Dark Mode**: `.dark` class toggles via next-themes
+- **CSS Variables**: Defined in [src/app/globals.css](src/app/globals.css)
+- **Responsive**: Mobile breakpoint at 768px, use `useIsMobile()` hook from [src/hooks/use-mobile.ts](src/hooks/use-mobile.ts)
+
+### Prisma Client Singleton
+
+[src/lib/prisma.ts](src/lib/prisma.ts) exports a singleton Prisma Client instance to prevent connection issues in development.
+
+**Usage**:
+```typescript
+import prisma from "@/lib/prisma"
+
+const user = await prisma.user.findUnique({ where: { email } })
+```
+
+## Tech Stack
+
+| Category | Technology |
+|----------|-----------|
+| Framework | Next.js 16, React 19, TypeScript 5 |
+| Database | MySQL + Prisma ORM |
+| Auth | iron-session, bcryptjs |
+| Server Actions | next-safe-action |
+| Forms | React Hook Form, Zod |
+| Styling | Tailwind CSS v4, CVA |
+| UI Components | Shadcn/UI (Radix UI primitives) |
+| Icons | Lucide React |
+| Notifications | Sonner (toast) |
+| Charts | Recharts |
+| Package Manager | pnpm |
+
+## Configuration
+
+### Environment Variables
+Required in `.env`:
+- `DATABASE_URL` - MySQL connection string
+- `SESSION_PASSWORD` - 32+ character secret for session encryption
+
+### Key Config Files
+
+- **next.config.ts** - React Compiler enabled
+- **tsconfig.json** - Strict mode, `@/*` alias → `src/*`
+- **components.json** - Shadcn config: new-york style, RSC enabled, Tailwind v4
+- **prisma/schema.prisma** - Database schema with MySQL provider
+
+## Development Patterns
+
+### Adding a New Feature
+
+1. **Define schema**: Create `feature-schemas.ts` with Zod schema
+2. **Create actions**: Create `feature-actions.ts` with server actions using `actionClient`
+3. **Build UI**: Create page/form component that uses `useAction` hook
+4. **Database changes**: Update `schema.prisma` if needed, then run `prisma:generate` and `prisma:push`
+
+### Adding UI Components
+
 ```bash
-npm start
-# or
-pnpm start
-```
-Runs the production build locally (must run `build` first).
-
-### Linting
-```bash
-npm run lint
-# or
-pnpm lint
-```
-Runs ESLint to check code quality. Configuration uses Next.js recommended rules with TypeScript support.
-
----
-
-## Project Structure
-
-```
-src/
-├── app/                        # Next.js App Router directory
-│   ├── layout.tsx              # Root layout with metadata and font setup
-│   ├── page.tsx                # Home page component
-│   └── globals.css             # Global styles with Tailwind & CSS variables
-│
-├── components/
-│   └── ui/                     # Shadcn/UI component library (53 components)
-│       ├── button.tsx          # Button with CVA variants
-│       ├── button-group.tsx    # Button group with orientation support
-│       ├── card.tsx            # Card with subcomponents
-│       ├── accordion.tsx
-│       ├── alert.tsx
-│       ├── avatar.tsx
-│       ├── badge.tsx
-│       ├── breadcrumb.tsx
-│       ├── calendar.tsx
-│       ├── carousel.tsx
-│       ├── checkbox.tsx
-│       ├── collapsible.tsx
-│       ├── command.tsx
-│       ├── context-menu.tsx
-│       ├── dialog.tsx
-│       ├── dropdown-menu.tsx
-│       ├── input.tsx
-│       ├── label.tsx
-│       ├── popover.tsx
-│       ├── radio-group.tsx
-│       ├── select.tsx
-│       ├── separator.tsx
-│       ├── sheet.tsx
-│       ├── sidebar.tsx
-│       ├── table.tsx
-│       ├── tabs.tsx
-│       ├── textarea.tsx
-│       ├── toggle.tsx
-│       ├── tooltip.tsx
-│       ├── slider.tsx
-│       ├── progress.tsx
-│       ├── scroll-area.tsx
-│       ├── switch.tsx
-│       ├── form.tsx
-│       ├── chart.tsx
-│       ├── sonner.tsx
-│       ├── skeleton.tsx
-│       ├── spinner.tsx
-│       ├── alert-dialog.tsx
-│       ├── menubar.tsx
-│       ├── navigation-menu.tsx
-│       ├── pagination.tsx
-│       ├── hover-card.tsx
-│       ├── input-otp.tsx
-│       ├── input-group.tsx
-│       ├── toggle-group.tsx
-│       ├── field.tsx
-│       ├── item.tsx
-│       ├── resizable.tsx
-│       ├── empty.tsx
-│       ├── kbd.tsx
-│       ├── aspect-ratio.tsx
-│       └── drawer.tsx
-│
-├── hooks/
-│   └── use-mobile.ts            # Custom hook for mobile detection
-│
-└── lib/
-    └── utils.ts                # Utility function: cn() for className merging
-```
-
----
-
-## Key Dependencies
-
-### Core Framework
-- **next** (16.0.1) - React framework with App Router
-- **react** (19.2.0) - UI library
-- **react-dom** (19.2.0) - React DOM rendering
-
-### UI Components & Styling
-- **@radix-ui/** - 20+ accessibility-first component primitives
-- **class-variance-authority** - Type-safe CSS class management
-- **tailwindcss** (4) - Utility-first CSS framework
-- **lucide-react** - SVG icon library
-
-### Form & Validation
-- **react-hook-form** (7.66.0) - Efficient form library
-- **@hookform/resolvers** - Schema validation
-- **zod** (4.1.12) - TypeScript schema validation
-
-### Features
-- **sonner** - Toast notifications
-- **recharts** - Data visualization
-- **date-fns** - Date utilities
-- **next-themes** - Dark mode support
-- **nextjs-toploader** - Progress bar
-
----
-
-## Architecture Patterns
-
-### 1. Component Architecture
-- **UI Component Library**: All components in `src/components/ui/`
-- **Shadcn/UI Pattern**: Radix UI primitives + Tailwind styling
-- **Data Slot Pattern**: `data-slot="name"` for styling hooks
-
-### 2. Styling Strategy
-- **Tailwind CSS v4**: Utility-first with CSS variables
-- **CSS Variables**: Theme colors in OKLch color space
-- **CVA**: Type-safe variant management for components
-- **cn() Utility**: Safe className merging
-
-### 3. Type Safety
-- **TypeScript Strict Mode**: Enabled
-- **Prop Typing**: React.ComponentProps for all components
-- **Path Aliases**: `@/*` maps to `src/*`
-
-### 4. Form Patterns
-- **React Hook Form**: Minimal re-renders
-- **Zod Validation**: Runtime type checking
-- **Resolver Pattern**: Form + validation integration
-
-### 5. Responsive Design
-- **Mobile Breakpoint**: 768px
-- **useIsMobile Hook**: Responsive logic
-- **Tailwind Responsive**: sm:, md: prefixes
-
-### 6. Next.js Optimization
-- **App Router**: File-based routing
-- **React Compiler**: Enabled for auto-optimization
-- **Server Components**: Default (RSC)
-- **Font Optimization**: next/font with Geist
-- **Image Optimization**: next/image
-
----
-
-## Recent Git History
-
-- **f09622b**: Added button group and UI component functionality
-  - ButtonGroup component with horizontal/vertical orientation
-  - ButtonGroupText and ButtonGroupSeparator sub-components
-  
-- **fb5bd66**: Initial commit from Create Next App
-
----
-
-## Development Workflow
-
-### Start Development
-```bash
-pnpm install
-pnpm dev
-# Edit src/app/page.tsx
-```
-
-### Add Components
-```bash
-npx shadcn-ui@latest add <component>
+npx shadcn-ui@latest add <component-name>
 # Or manually create in src/components/ui/
 ```
 
-### Check Code Quality
-```bash
-pnpm lint
+### Working with Sessions
+
+```typescript
+import { getSession } from "@/lib/session"
+
+const session = await getSession()
+if (session.isLoggedIn) {
+  const userId = session.userId
+}
 ```
-
-### Theming
-Modify CSS variables in `src/app/globals.css`:
-- OKLch color space for perceptually uniform colors
-- Dark mode: `.dark` class
-- Light mode: `:root`
-
----
-
-## Tech Stack Summary
-
-| Layer | Tech |
-|-------|------|
-| Framework | Next.js 16, React 19, TypeScript 5 |
-| Styling | Tailwind CSS v4, CSS Variables, CVA |
-| Components | Shadcn/UI (Radix UI) |
-| Forms | React Hook Form, Zod |
-| Icons | Lucide React |
-| Notifications | Sonner |
-| Charts | Recharts |
-| Theming | Next Themes |
-| Linting | ESLint 9 |
-| Package Manager | pnpm |
-
----
-
-## Configuration Files
-
-### next.config.ts
-- React Compiler: Enabled for optimization
-
-### tsconfig.json
-- Target: ES2017
-- Strict mode: Enabled
-- Path alias: @/* -> src/*
-- JSX: react-jsx (new transform)
-
-### components.json (Shadcn/UI)
-- Style: new-york
-- RSC: Enabled (React Server Components)
-- Tailwind CSS v4
-- Icon library: lucide-react
-
-### globals.css
-- Imports Tailwind v4 and animations
-- Defines theme variables in OKLch space
-- Light and dark mode support
-- Chart and sidebar colors
-- Custom radius system
-
-### postcss.config.mjs
-- Plugin: @tailwindcss/postcss (Tailwind v4)
-
-### eslint.config.mjs
-- Next.js core web vitals
-- TypeScript support
-- Proper ignore patterns
-
----
-
-## Component Examples
-
-### Button Component
-- Uses CVA for 6 variants: default, destructive, outline, secondary, ghost, link
-- 4 size options: default, sm, lg, and icon variants
-- Accessible focus states with ring colors
-- SVG icon support with auto-sizing
-
-### Card Component
-- Composable sub-components: Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter
-- Data slot attributes for easy styling
-- Container query support on card header
-- Responsive layout with automatic borders
-
-### Button Group Component
-- Supports horizontal and vertical orientations
-- Automatic border and radius management
-- Integrated separator support
-- Full keyboard navigation
-
----
-
-## Important Notes
-
-1. **Package Manager**: Uses pnpm (see pnpm-lock.yaml)
-2. **Tailwind v4**: New @import syntax, native CSS nesting support
-3. **React 19**: Automatic batching, concurrent features, new JSX transform
-4. **ESLint 9**: Flat config format (no eslintrc files)
-5. **TypeScript 5**: Latest features and improvements
-
