@@ -43,7 +43,11 @@ export function LessonProgressToggle({ lessonId, initialCompleted }: LessonProgr
       onClick={handleToggle}
       disabled={isExecuting}
       variant={isCompleted ? "outline" : "default"}
-      className="cursor-pointer"
+      className={
+        isCompleted
+          ? "cursor-pointer bg-emerald-700 dark:bg-emerald-800 text-white border-emerald-700 dark:border-emerald-800 hover:bg-emerald-800 dark:hover:bg-emerald-900 hover:text-white"
+          : "cursor-pointer bg-emerald-600 dark:bg-emerald-700 text-white hover:bg-emerald-700 dark:hover:bg-emerald-800"
+      }
     >
       {isCompleted ? (
         <>
