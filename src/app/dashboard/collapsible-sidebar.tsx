@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
@@ -70,7 +70,30 @@ const navigationItems = [
 
 export function CollapsibleSidebar() {
   const pathname = usePathname()
+
+  // Initialize with true, will be updated from localStorage after mount
   const [isCollapsed, setIsCollapsed] = useState(true)
+  const [isHydrated, setIsHydrated] = useState(false)
+
+  // Load saved state from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem('sidebar-collapsed')
+    if (saved !== null) {
+      setIsCollapsed(JSON.parse(saved))
+    }
+    setIsHydrated(true)
+  }, [])
+
+  // Save state to localStorage whenever it changes
+  useEffect(() => {
+    if (isHydrated) {
+      localStorage.setItem('sidebar-collapsed', JSON.stringify(isCollapsed))
+    }
+  }, [isCollapsed, isHydrated])
+
+  const toggleSidebar = () => {
+    setIsCollapsed(!isCollapsed)
+  }
 
   return (
     <aside
@@ -83,7 +106,7 @@ export function CollapsibleSidebar() {
       <Button
         variant="outline"
         size="icon"
-        onClick={() => setIsCollapsed(!isCollapsed)}
+        onClick={toggleSidebar}
         className={cn(
           "absolute top-1/2 -translate-y-1/2 -right-3 z-10 h-6 w-6 rounded-full border shadow-md bg-background hover:bg-muted transition-all duration-300",
           "flex items-center justify-center"
