@@ -36,13 +36,9 @@ interface LessonSidebarProps {
 }
 
 export function LessonSidebar({ course, currentLessonId, completedLessonIds }: LessonSidebarProps) {
-  // Find current section to expand it by default
-  const currentSection = course.sections.find((section) =>
-    section.lessons.some((lesson) => lesson.id === currentLessonId)
-  )
-
+  // Expand all sections by default
   const [expandedSections, setExpandedSections] = useState<Set<string>>(
-    new Set(currentSection ? [currentSection.id] : [])
+    new Set(course.sections.map(section => section.id))
   )
 
   const toggleSection = (sectionId: string) => {
@@ -131,7 +127,7 @@ export function LessonSidebar({ course, currentLessonId, completedLessonIds }: L
                             className={cn(
                               "flex items-start gap-2.5 px-3 py-2.5 rounded-md text-sm transition-all group cursor-pointer border-2",
                               isCurrent
-                                ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-500 text-emerald-700 dark:text-emerald-400 font-semibold shadow-sm ring-1 ring-emerald-500/20"
+                                ? "bg-emerald-50 dark:bg-emerald-900/50 border-emerald-500 text-emerald-800 dark:text-emerald-50 font-semibold shadow-sm ring-1 ring-emerald-500/20"
                                 : "border-transparent hover:bg-muted/60 hover:border-muted",
                               isCompleted && !isCurrent && "text-muted-foreground"
                             )}
@@ -141,12 +137,12 @@ export function LessonSidebar({ course, currentLessonId, completedLessonIds }: L
                               {isCompleted ? (
                                 <CheckCircle2 className={cn(
                                   "size-4",
-                                  isCurrent ? "text-emerald-600 dark:text-emerald-400" : "text-primary"
+                                  isCurrent ? "text-emerald-700 dark:text-emerald-100" : "text-primary"
                                 )} />
                               ) : (
                                 <Circle className={cn(
                                   "size-4",
-                                  isCurrent ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
+                                  isCurrent ? "text-emerald-700 dark:text-emerald-100" : "text-muted-foreground"
                                 )} />
                               )}
                             </div>
@@ -161,12 +157,12 @@ export function LessonSidebar({ course, currentLessonId, completedLessonIds }: L
                               {lesson.type === "VIDEO" ? (
                                 <PlayCircle className={cn(
                                   "size-3.5",
-                                  isCurrent ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
+                                  isCurrent ? "text-emerald-700 dark:text-emerald-100" : "text-muted-foreground"
                                 )} />
                               ) : (
                                 <FileText className={cn(
                                   "size-3.5",
-                                  isCurrent ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
+                                  isCurrent ? "text-emerald-700 dark:text-emerald-100" : "text-muted-foreground"
                                 )} />
                               )}
                             </div>
