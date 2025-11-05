@@ -2,7 +2,8 @@ import { DashboardContent } from "../content"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
-import { CheckCircle2, Clock, BookOpen, TrendingUp, PlayCircle, FileText } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { CheckCircle2, Clock, BookOpen, TrendingUp, PlayCircle, FileText, Award } from "lucide-react"
 import prisma from "@/lib/prisma"
 import { getSession } from "@/lib/session"
 import { redirect } from "next/navigation"
@@ -259,7 +260,7 @@ export default async function ProgressPage() {
 
         {/* Completion Message */}
         {progressPercentage === 100 && (
-          <Card className="border-primary">
+          <Card className="border-primary bg-primary/5">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CheckCircle2 className="size-6 text-primary" />
@@ -269,6 +270,14 @@ export default async function ProgressPage() {
                 Congratulations! You've completed all lessons in this course.
               </CardDescription>
             </CardHeader>
+            <CardContent>
+              <Link href="/dashboard/certificate">
+                <Button className="gap-2">
+                  <Award className="h-4 w-4" />
+                  View Certificate
+                </Button>
+              </Link>
+            </CardContent>
           </Card>
         )}
       </div>
