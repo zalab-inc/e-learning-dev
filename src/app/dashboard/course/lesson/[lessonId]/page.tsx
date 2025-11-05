@@ -136,6 +136,9 @@ export default async function LessonPage({ params }: LessonPageProps) {
               </Badge>
             </div>
           </div>
+          <div>
+            <LessonProgressToggle lessonId={lesson.id} initialCompleted={isCompleted} />
+          </div>
         </div>
 
         {/* Lesson Content */}
@@ -169,11 +172,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
             </CardContent>
           </Card>
         )}
-
-        {/* Progress Toggle */}
-        <div className="flex justify-center">
-          <LessonProgressToggle lessonId={lesson.id} initialCompleted={isCompleted} />
-        </div>
 
         {/* Lesson Description */}
         <Card>
