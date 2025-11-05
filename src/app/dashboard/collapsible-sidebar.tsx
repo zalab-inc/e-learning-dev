@@ -8,10 +8,7 @@ import {
   Home,
   BookOpen,
   GraduationCap,
-  Settings,
   LayoutDashboard,
-  Users,
-  FileText,
   UserCircle,
   KeyRound,
   ChevronRight,
@@ -48,16 +45,6 @@ const navigationItems = [
     icon: Award,
   },
   {
-    title: "Assignments",
-    href: "/dashboard/assignments",
-    icon: FileText,
-  },
-  {
-    title: "Community",
-    href: "/dashboard/community",
-    icon: Users,
-  },
-  {
     title: "Edit Profile",
     href: "/dashboard/edit-profile",
     icon: UserCircle,
@@ -66,11 +53,6 @@ const navigationItems = [
     title: "Change Password",
     href: "/dashboard/change-password",
     icon: KeyRound,
-  },
-  {
-    title: "Settings",
-    href: "/dashboard/settings",
-    icon: Settings,
   },
 ]
 
