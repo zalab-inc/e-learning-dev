@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Bell, LogOut, User, Menu } from "lucide-react"
+import { Bell, LogOut, User, Menu, LayoutDashboard, BookOpen, Settings, HelpCircle, Award } from "lucide-react"
 import { logoutAction } from "@/app/auth/login/login-actions"
 import Link from "next/link"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -79,13 +79,53 @@ export function DashboardHeader({ user, onMenuClick }: DashboardHeaderProps) {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
+            
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard" className="cursor-pointer">
+                <LayoutDashboard className="mr-2 h-4 w-4" />
+                Dashboard
+              </Link>
+            </DropdownMenuItem>
+            
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/course" className="cursor-pointer">
+                <BookOpen className="mr-2 h-4 w-4" />
+                My Learning
+              </Link>
+            </DropdownMenuItem>
+            
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/achievements" className="cursor-pointer">
+                <Award className="mr-2 h-4 w-4" />
+                Achievements
+              </Link>
+            </DropdownMenuItem>
+            
+            <DropdownMenuSeparator />
+            
             <DropdownMenuItem asChild>
               <Link href="/dashboard/edit-profile" className="cursor-pointer">
                 <User className="mr-2 h-4 w-4" />
                 Profile
               </Link>
             </DropdownMenuItem>
+            
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/settings" className="cursor-pointer">
+                <Settings className="mr-2 h-4 w-4" />
+                Settings
+              </Link>
+            </DropdownMenuItem>
+            
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/help" className="cursor-pointer">
+                <HelpCircle className="mr-2 h-4 w-4" />
+                Help & Support
+              </Link>
+            </DropdownMenuItem>
+            
             <DropdownMenuSeparator />
+            
             <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive">
               <LogOut className="mr-2 h-4 w-4" />
               Logout
