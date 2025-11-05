@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation"
 import { getSession } from "@/lib/session"
-import { CollapsibleSidebar } from "./collapsible-sidebar"
-import { DashboardHeader } from "./header"
+import { DashboardLayoutClient } from "./dashboard-layout-client"
 
 export default async function DashboardLayout({
   children,
@@ -21,14 +20,5 @@ export default async function DashboardLayout({
     role: session.role || "STUDENT",
   }
 
-  return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      {/* Use collapsible sidebar everywhere for consistent behavior */}
-      <CollapsibleSidebar />
-      <div className="flex flex-col flex-1 md:pl-[60px]">
-        <DashboardHeader user={user} />
-        {children}
-      </div>
-    </div>
-  )
+  return <DashboardLayoutClient user={user}>{children}</DashboardLayoutClient>
 }

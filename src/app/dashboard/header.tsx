@@ -36,6 +36,13 @@ export function DashboardHeader({ user, onMenuClick }: DashboardHeaderProps) {
     await logoutAction()
   }
 
+  const handleMenuClick = () => {
+    // Emit custom event for lesson pages to listen to
+    window.dispatchEvent(new Event("mobile-menu-click"))
+    // Also call the parent handler
+    onMenuClick?.()
+  }
+
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-16 items-center gap-4 px-6">
@@ -43,7 +50,7 @@ export function DashboardHeader({ user, onMenuClick }: DashboardHeaderProps) {
           variant="ghost"
           size="icon"
           className="md:hidden cursor-pointer"
-          onClick={onMenuClick}
+          onClick={handleMenuClick}
         >
           <Menu className="h-5 w-5" />
         </Button>
@@ -101,9 +108,9 @@ export function DashboardHeader({ user, onMenuClick }: DashboardHeaderProps) {
             </DropdownMenuItem>
             
             <DropdownMenuItem asChild>
-              <Link href="/dashboard/achievements" className="cursor-pointer">
+              <Link href="/dashboard/certificate" className="cursor-pointer">
                 <Award className="mr-2 h-4 w-4" />
-                Achievements
+                Certificate
               </Link>
             </DropdownMenuItem>
             
