@@ -108,20 +108,21 @@ export function CollapsibleSidebar() {
         isCollapsed ? "md:w-[60px]" : "md:w-64"
       )}
     >
-      {/* Floating Toggle Button on Edge */}
+      {/* Floating Toggle Button on Edge - Always Visible */}
       <Button
         variant="outline"
         size="icon"
         onClick={toggleSidebar}
         className={cn(
-          "absolute top-1/2 -translate-y-1/2 -right-3 z-10 h-6 w-6 rounded-full border shadow-md bg-background hover:bg-muted transition-all duration-300",
-          "flex items-center justify-center"
+          "absolute top-1/2 -translate-y-1/2 -right-3 z-50 h-8 w-8 rounded-full border-2 shadow-lg bg-background hover:bg-primary hover:text-primary-foreground transition-all duration-300",
+          "flex items-center justify-center opacity-100 visible",
+          "hover:scale-110 hover:shadow-xl"
         )}
       >
         {isCollapsed ? (
-          <ChevronRight className="h-3 w-3" />
+          <ChevronRight className="h-4 w-4" />
         ) : (
-          <ChevronLeft className="h-3 w-3" />
+          <ChevronLeft className="h-4 w-4" />
         )}
       </Button>
 
