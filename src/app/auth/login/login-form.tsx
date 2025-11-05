@@ -89,9 +89,9 @@ export function LoginForm({
                     disabled={isExecuting}
                   />
                 </InputGroup>
-                {result.validationErrors?.email && (
+                {result.validationErrors?.fieldErrors?.email && (
                   <p className="text-sm text-destructive mt-1">
-                    {result.validationErrors.email[0]}
+                    {result.validationErrors.fieldErrors.email[0]}
                   </p>
                 )}
               </Field>
@@ -131,9 +131,9 @@ export function LoginForm({
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>
-                {result.validationErrors?.password && (
+                {result.validationErrors?.fieldErrors?.password && (
                   <p className="text-sm text-destructive mt-1">
-                    {result.validationErrors.password[0]}
+                    {result.validationErrors.fieldErrors.password[0]}
                   </p>
                 )}
               </Field>

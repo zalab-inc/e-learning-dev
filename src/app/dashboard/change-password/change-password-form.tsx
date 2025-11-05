@@ -94,9 +94,9 @@ export function ChangePasswordForm() {
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>
-                {result.validationErrors?.currentPassword && (
+                {result.validationErrors?.fieldErrors?.currentPassword && (
                   <p className="text-sm text-destructive mt-1">
-                    {result.validationErrors.currentPassword[0]}
+                    {result.validationErrors.fieldErrors.currentPassword[0]}
                   </p>
                 )}
               </Field>
@@ -129,9 +129,9 @@ export function ChangePasswordForm() {
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>
-                {result.validationErrors?.newPassword && (
+                {result.validationErrors?.fieldErrors?.newPassword && (
                   <p className="text-sm text-destructive mt-1">
-                    {result.validationErrors.newPassword[0]}
+                    {result.validationErrors.fieldErrors.newPassword[0]}
                   </p>
                 )}
               </Field>
@@ -164,9 +164,9 @@ export function ChangePasswordForm() {
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>
-                {result.validationErrors?.confirmPassword && (
+                {result.validationErrors?.fieldErrors?.confirmPassword && (
                   <p className="text-sm text-destructive mt-1">
-                    {result.validationErrors.confirmPassword[0]}
+                    {result.validationErrors.fieldErrors.confirmPassword[0]}
                   </p>
                 )}
               </Field>
