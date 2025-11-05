@@ -14,6 +14,7 @@ import {
   ChevronRight,
   ChevronLeft,
   Award,
+  LogOut,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -22,6 +23,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { logoutAction } from "@/app/auth/login/login-actions"
 
 const navigationItems = [
   {
@@ -54,6 +56,12 @@ const navigationItems = [
     href: "/dashboard/change-password",
     icon: KeyRound,
   },
+  {
+    title: "Logout",
+    href: "#",
+    icon: LogOut,
+    isLogout: true,
+  },
 ]
 
 export function CollapsibleSidebar() {
@@ -81,6 +89,10 @@ export function CollapsibleSidebar() {
 
   const toggleSidebar = () => {
     setIsCollapsed(!isCollapsed)
+  }
+
+  const handleLogout = async () => {
+    await logoutAction()
   }
 
   return (
@@ -134,7 +146,47 @@ export function CollapsibleSidebar() {
         )}>
           <TooltipProvider delayDuration={0}>
             {navigationItems.map((item) => {
-              const isActive = pathname === item.href
+              const isActive = pathname === item.href && !item.isLogout
+
+              // Logout button
+              if (item.isLogout) {
+                const LogoutButton = (
+                  <Button
+                    key="logout"
+                    variant="ghost"
+                    onClick={handleLogout}
+                    className={cn(
+                      "w-full flex items-center text-sm font-medium rounded-md cursor-pointer transition-colors text-destructive hover:bg-destructive/10",
+                      isCollapsed ? "px-2 py-2 justify-center" : "px-3 py-2"
+                    )}
+                  >
+                    <item.icon
+                      className={cn(
+                        "h-5 w-5 flex-shrink-0",
+                        !isCollapsed && "mr-3"
+                      )}
+                    />
+                    {!isCollapsed && <span>{item.title}</span>}
+                  </Button>
+                )
+
+                if (isCollapsed) {
+                  return (
+                    <Tooltip key="logout">
+                      <TooltipTrigger asChild>
+                        {LogoutButton}
+                      </TooltipTrigger>
+                      <TooltipContent side="right" className="font-normal">
+                        {item.title}
+                      </TooltipContent>
+                    </Tooltip>
+                  )
+                }
+
+                return LogoutButton
+              }
+
+              // Regular navigation link
               const NavLink = (
                 <Link
                   key={item.href}
