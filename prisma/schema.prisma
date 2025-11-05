@@ -41,6 +41,7 @@ model User {
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
   lessonProgress   LessonProgress[]
+  certificates     Certificate[]
 
   @@index([email])
   @@index([resetToken])
@@ -52,9 +53,10 @@ model Course {
   title       String
   description String    @db.Text
   thumbnail   String?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  sections    Section[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sections     Section[]
+  certificates Certificate[]
 
   @@index([title])
 }
@@ -109,4 +111,21 @@ model LessonProgress {
   @@unique([userId, lessonId])
   @@index([userId])
   @@index([lessonId])
+}
+
+// Certificate model (tracks issued certificates for completed courses)
+model Certificate {
+  id                String   @id @default(cuid())
+  userId            String
+  courseId          String
+  certificateNumber String   @unique
+  issuedAt          DateTime @default(now())
+  completedAt       DateTime
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course            Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([userId])
+  @@index([courseId])
+  @@index([certificateNumber])
 }
