@@ -35,6 +35,11 @@ The application uses a hierarchical course structure:
 - **User** → LessonProgress (many-to-many through join table)
 - **Course** → Section → Lesson → LessonProgress
 
+**User Model Fields**:
+- Authentication: email, password (bcrypt hashed), isActive
+- Password Reset: resetToken (unique), resetTokenExpiry (1-hour TTL)
+- Profile: name, role, createdAt, updatedAt
+
 Key enums:
 - `UserRole`: STUDENT, INSTRUCTOR, ADMIN
 - `LessonType`: VIDEO, ASSIGNMENT, READING, QUIZ
@@ -45,6 +50,9 @@ See [prisma/schema.prisma](prisma/schema.prisma) for the complete schema definit
 
 - **Session**: iron-session with encrypted cookies (`elearning_session`)
 - **Password Hashing**: bcryptjs
+- **Password Reset**: Token-based flow with email verification via Resend
+  - Tokens: 32-byte secure random, unique, 1-hour expiry
+  - Flow: forgot-password → email → reset-password → auto-login
 - **Session Data**: userId, email, name, role, isLoggedIn
 - **Session Helper**: `getSession()` from [src/lib/session.ts](src/lib/session.ts)
 
@@ -82,8 +90,10 @@ const { executeAsync } = useAction(loginAction)
 ```
 src/app/
 ├── auth/
-│   ├── login/           # Login page with login-schemas, login-actions, login-form
-│   └── register/        # Registration with same pattern
+│   ├── login/              # Login page with login-schemas, login-actions, login-form
+│   ├── register/           # Registration with same pattern
+│   ├── forgot-password/    # Password reset request (email-based)
+│   └── reset-password/     # Password reset form (token-based)
 ├── dashboard/
 │   ├── layout.tsx       # Protected layout with sidebar/header
 │   ├── page.tsx         # Dashboard home
@@ -106,7 +116,7 @@ src/app/
 
 **Route Structure**:
 - Public: `/` (landing page)
-- Auth: `/auth/login`, `/auth/register`
+- Auth: `/auth/login`, `/auth/register`, `/auth/forgot-password`, `/auth/reset-password?token=xxx`
 - Protected: `/dashboard/*` (requires session)
 
 ### Component Patterns
@@ -155,6 +165,32 @@ const onSubmit = async (values) => {
 - **CSS Variables**: Defined in [src/app/globals.css](src/app/globals.css)
 - **Responsive**: Mobile breakpoint at 768px, use `useIsMobile()` hook from [src/hooks/use-mobile.ts](src/hooks/use-mobile.ts)
 
+### Client-Side State Persistence
+
+**localStorage Pattern**: Used in [CollapsibleSidebar](src/app/dashboard/collapsible-sidebar.tsx) for persisting UI state across refreshes.
+
+**Implementation pattern**:
+```typescript
+const [state, setState] = useState(defaultValue)
+const [isHydrated, setIsHydrated] = useState(false)
+
+// Load from localStorage on mount
+useEffect(() => {
+  const saved = localStorage.getItem('key')
+  if (saved !== null) setState(JSON.parse(saved))
+  setIsHydrated(true)
+}, [])
+
+// Save to localStorage on change
+useEffect(() => {
+  if (isHydrated) {
+    localStorage.setItem('key', JSON.stringify(state))
+  }
+}, [state, isHydrated])
+```
+
+**Benefits**: Prevents SSR hydration mismatches, persists user preferences across sessions.
+
 ### Prisma Client Singleton
 
 [src/lib/prisma.ts](src/lib/prisma.ts) exports a singleton Prisma Client instance to prevent connection issues in development.
@@ -164,6 +200,24 @@ const onSubmit = async (values) => {
 import prisma from "@/lib/prisma"
 
 const user = await prisma.user.findUnique({ where: { email } })
+```
+
+### Email Service
+
+[src/lib/email.ts](src/lib/email.ts) provides email functionality via **Resend**:
+- `sendPasswordResetEmail()` - Sends password reset link with secure token
+- Token-based reset links expire in 1 hour
+- Professional HTML email templates
+
+**Usage**:
+```typescript
+import { sendPasswordResetEmail } from "@/lib/email"
+
+await sendPasswordResetEmail({
+  to: user.email,
+  name: user.name,
+  resetToken: secureToken
+})
 ```
 
 ## Tech Stack
@@ -180,6 +234,7 @@ const user = await prisma.user.findUnique({ where: { email } })
 | Icons | Lucide React |
 | Notifications | Sonner (toast) |
 | Charts | Recharts |
+| Email | Resend |
 | Package Manager | pnpm |
 
 ## Configuration
@@ -188,6 +243,9 @@ const user = await prisma.user.findUnique({ where: { email } })
 Required in `.env`:
 - `DATABASE_URL` - MySQL connection string
 - `SESSION_PASSWORD` - 32+ character secret for session encryption
+- `RESEND_API_KEY` - Resend API key for sending emails (get from resend.com)
+- `EMAIL_FROM` - Verified sender email address (e.g., "noreply@yourdomain.com")
+- `NEXT_PUBLIC_APP_URL` - App URL for email links (defaults to http://localhost:3000)
 
 ### Key Config Files
 
