@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Bell, LogOut, User, Menu, LayoutDashboard, BookOpen, Settings, HelpCircle, Award } from "lucide-react"
+import { LogOut, User, Menu, LayoutDashboard, BookOpen, Settings, HelpCircle, Award, Sparkles } from "lucide-react"
 import { logoutAction } from "@/app/auth/login/login-actions"
 import Link from "next/link"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -50,11 +50,17 @@ export function DashboardHeader({ user, onMenuClick }: DashboardHeaderProps) {
 
         <div className="flex-1" />
 
-        <ThemeToggle />
+        <Link href="/dashboard/upgrade">
+          <Button
+            size="sm"
+            className="gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-lg hidden sm:flex"
+          >
+            <Sparkles className="h-4 w-4" />
+            Upgrade Now
+          </Button>
+        </Link>
 
-        <Button variant="ghost" size="icon" className="cursor-pointer">
-          <Bell className="h-5 w-5" />
-        </Button>
+        <ThemeToggle />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -90,7 +96,7 @@ export function DashboardHeader({ user, onMenuClick }: DashboardHeaderProps) {
             <DropdownMenuItem asChild>
               <Link href="/dashboard/course" className="cursor-pointer">
                 <BookOpen className="mr-2 h-4 w-4" />
-                My Learning
+                Course
               </Link>
             </DropdownMenuItem>
             
