@@ -154,13 +154,15 @@ export default async function CoursePage() {
                               key={lesson.id}
                               href={`/dashboard/course/lesson/${lesson.id}`}
                               className={cn(
-                                "flex items-start gap-3 p-3 rounded-lg border transition-colors cursor-pointer hover:bg-muted/50",
-                                isCompleted ? "bg-muted/30" : "bg-background"
+                                "flex items-start gap-3 p-3 rounded-lg border transition-colors cursor-pointer",
+                                isCompleted
+                                  ? "bg-green-50/50 dark:bg-green-950/20 border-green-200/50 dark:border-green-900/30 hover:bg-green-100/50 dark:hover:bg-green-950/30"
+                                  : "bg-background hover:bg-muted/50"
                               )}
                             >
                               <div className="flex-shrink-0 mt-0.5">
                                 {isCompleted ? (
-                                  <CheckCircle2 className="size-5 text-primary" />
+                                  <CheckCircle2 className="size-5 text-green-500" />
                                 ) : (
                                   <Circle className="size-5 text-muted-foreground" />
                                 )}
@@ -170,7 +172,7 @@ export default async function CoursePage() {
                                   <h4
                                     className={cn(
                                       "font-medium text-sm",
-                                      isCompleted && "text-muted-foreground"
+                                      isCompleted && "text-green-700 dark:text-green-400"
                                     )}
                                   >
                                     {lesson.title}
