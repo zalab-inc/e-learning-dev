@@ -12,7 +12,8 @@ import {
   Users,
   FileText,
   UserCircle,
-  KeyRound
+  KeyRound,
+  Award
 } from "lucide-react"
 
 const navigationItems = [
@@ -30,6 +31,11 @@ const navigationItems = [
     title: "My Progress",
     href: "/dashboard/progress",
     icon: GraduationCap,
+  },
+  {
+    title: "Certificate",
+    href: "/dashboard/certificate",
+    icon: Award,
   },
   {
     title: "Assignments",

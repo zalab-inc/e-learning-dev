@@ -16,6 +16,7 @@ import {
   KeyRound,
   ChevronRight,
   ChevronLeft,
+  Award,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -40,6 +41,11 @@ const navigationItems = [
     title: "My Progress",
     href: "/dashboard/progress",
     icon: GraduationCap,
+  },
+  {
+    title: "Certificate",
+    href: "/dashboard/certificate",
+    icon: Award,
   },
   {
     title: "Assignments",
